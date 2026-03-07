@@ -4,7 +4,6 @@ import { AppState, EventPath, useLpc } from "./lpc";
 import { useColors } from "./utilities/colorMap";
 import { parse } from "./useParserWorker";
 import {
-  Node,
   Event,
   get,
   toDateRange,
@@ -151,11 +150,10 @@ export class MarkwhenTimelineEditorProvider
         scale: DisplayScale;
         preferredInterpolationFormat: DateFormat | undefined;
       }) => {
-        const eventNode = get(
+        const event = get(
           this.parseResult?.markwhenState.transformed,
-          path
-        ) as Node<Event>;
-        const event = eventNode.value;
+          path,
+        ) as Event;
         const newText = editEventDateRange(
           event,
           toDateRange(range),
@@ -169,8 +167,8 @@ export class MarkwhenTimelineEditorProvider
         edit.replace(
           this.document!.uri,
           new vscode.Range(
-            this.document!.positionAt(event.dateRangeInText.from),
-            this.document!.positionAt(event.dateRangeInText.to)
+            this.document!.positionAt(event.textRanges.datePart.from),
+            this.document!.positionAt(event.textRanges.datePart.to)
           ),
           newText
         );

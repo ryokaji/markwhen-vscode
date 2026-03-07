@@ -8,8 +8,6 @@ import {
   type DateFormat,
   type DateRange,
 } from "@markwhen/parser";
-import type { SomeNode } from "@markwhen/parser";
-import { isEventNode, eventValue } from "@markwhen/parser";
 
 export enum Weight {
   SECOND = 0,
@@ -260,16 +258,6 @@ export function dateRangeToString(
   }
   return `${asIso(range.fromDateTime)} - ${asIso(range.toDateTime)}`;
 }
-
-export const eventMidpoint = (node: SomeNode): DateTime | undefined => {
-  if (isEventNode(node)) {
-    return dateMidpoint(toDateRange(eventValue(node).dateRangeIso));
-  } else {
-    if (!node.range || !node.range.fromDateTime || !node.range.toDateTime)
-      return undefined;
-  }
-  return dateMidpoint(node.range);
-};
 
 export const dateMidpoint = (range: DateRange): DateTime => {
   return range.fromDateTime.plus({
